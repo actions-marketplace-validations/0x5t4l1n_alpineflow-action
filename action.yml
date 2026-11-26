@@ -1,0 +1,48 @@
+name: 'AlpineFlow Landscape'
+description: 'Generate an animated SVG mountain landscape (snow, forest, river, deer) for your GitHub profile README.'
+author: '0x5t4l1n'
+branding:
+  icon: 'image'
+  color: 'blue'
+inputs:
+  output:
+    description: 'Path of the animated SVG (a -static.svg fallback is written next to it)'
+    default: 'assets/alpineflow.svg'
+  width:
+    description: 'Width in pixels'
+    default: '1920'
+  height:
+    description: 'Height in pixels'
+    default: '1080'
+  seed:
+    description: 'Random seed (same seed, same artwork)'
+    default: '42'
+  forest:
+    description: 'Forest density (0.2-2)'
+    default: '1'
+  mountains:
+    description: 'Mountain density (0.3-2)'
+    default: '1'
+  snow:
+    description: 'Snow intensity (0-2)'
+    default: '1'
+  wildlife:
+    description: 'Wildlife density (0-2)'
+    default: '1'
+  animation:
+    description: 'Animation intensity'
+    default: '1'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-go@v5
+      with:
+        go-version: stable
+        cache: false
+    - shell: bash
+      run: |
+        go run github.com/0x5t4l1n/alpineflow@v1.0.0 \
+          --width "${{ inputs.width }}" --height "${{ inputs.height }}" --seed "${{ inputs.seed }}" \
+          --forest "${{ inputs.forest }}" --mountains "${{ inputs.mountains }}" \
+          --snow "${{ inputs.snow }}" --wildlife "${{ inputs.wildlife }}" \
+          --animation "${{ inputs.animation }}" --output "${{ inputs.output }}"
